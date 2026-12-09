@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐上传</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <main class="main">
+    <!-- ===== 选择上传目录（服务器 music://） ===== -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">1</span> 选择Songloft上传目录</h2>
+        <div class="list-tools">
+          <button id="serverRefreshBtn" class="btn small" type="button">刷新</button>
+        </div>
+      </div>
+      <div id="serverBreadcrumb" class="breadcrumb"></div>
+      <div class="selected-path">上传到：<strong id="selectedPath">music://（根目录）</strong></div>
+      <div id="serverFolders" class="folder-list"></div>
+      <div id="serverLog" class="log" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== 选择本机歌曲 ===== -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">2</span> 选择本机歌曲</h2>
+        <span class="hint">支持多选文件</span>
+      </div>
+
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-icon" aria-hidden="true">♫</div>
+        <p class="drop-title">把音乐文件夹拖到这里</p>
+        <p class="drop-sub">MP3 / FLAC / WAV / APE / OGG / M4A / WMA / DSF 等</p>
+        <div class="drop-actions">
+          <button id="pickFilesBtn" class="btn primary" type="button">选择本机歌曲文件</button>
+        </div>
+        <input id="filesInput" type="file" multiple hidden
+               accept=".mp3,.flac,.wav,.ape,.ogg,.oga,.opus,.m4a,.m4b,.aac,.wma,.dsf,.dff,.aif,.aiff,.alac,audio/*">
+      </div>
+
+      <div id="folderInfo" class="folder-info hidden">
+        <div class="folder-name-wrap">
+          <span class="label">本机文件夹</span>
+          <strong id="folderName">—</strong>
+        </div>
+        <div class="counts">
+          <span id="fileCount" class="pill">0 首</span>
+          <span id="totalSize" class="pill">0 B</span>
+        </div>
+      </div>
+
+      <div id="fileList" class="file-list hidden"></div>
+    </section>
+
+    <!-- ===== 上传 ===== -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">3</span> 上传</h2>
+        <div class="list-tools">
+          <label class="check-all"><input id="selectAll" type="checkbox"> 全选</label>
+          <span id="selectedCount" class="pill accent">已选 0 首</span>
+        </div>
+      </div>
+
+      <div class="target-line">目标目录：<strong id="targetLabel">music://（根目录）</strong></div>
+
+      <div class="actions">
+        <button id="uploadBtn" class="btn primary big" type="button" disabled>开始上传</button>
+        <button id="cancelBtn" class="btn danger hidden" type="button">取消</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="progress-meta">
+          <span id="progressText">等待选择歌曲</span>
+          <span id="progressPct">0%</span>
+        </div>
+      </div>
+
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "music-uploader",
+  "version": "2026.12.8.12",
+  "description": "Songloft 音乐上传插件：电脑本地音乐文件夹 → 服务器音乐目录 → 指定歌单",
+  "private": true,
+  "scripts": {
+    "build": "songloft-plugin build",
+    "dev": "songloft-plugin dev",
+    "validate": "songloft-plugin validate"
+  },
+  "devDependencies": {
+    "@songloft/plugin-builder": "^2.27.0",
+    "@songloft/plugin-sdk": "^2.27.0",
+    "typescript": "^5.7.0"
+  }
+}
