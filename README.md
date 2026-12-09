@@ -1,5 +1,9 @@
 # Songloft 音乐上传插件
 
+[![Release](https://img.shields.io/github/v/release/Coral-Melody/songloft-plugin-MusicUpload)](https://github.com/Coral-Melody/songloft-plugin-MusicUpload/releases)
+[![License](https://img.shields.io/github/license/Coral-Melody/songloft-plugin-MusicUpload)](LICENSE)
+[![Songloft Plugin](https://img.shields.io/badge/Songloft-plugin-3b6cf6)](https://github.com/songloft-org/songloft)
+
 从本机选择音乐文件，上传到 Songloft 服务器的 `music://` 音乐目录，并自动扫描入库、更新目录对应的自动歌单。
 
 ## 功能
@@ -25,6 +29,16 @@
 ```text
 /api/v1/jsplugin/music-uploader/
 ```
+
+### 通过插件源订阅
+
+在 Songloft「设置 → JS 插件管理 → 插件商店 → 管理订阅源」中添加：
+
+```text
+https://raw.githubusercontent.com/Coral-Melody/songloft-plugin-MusicUpload/main/registry.json
+```
+
+之后可在插件商店中浏览、安装和更新本插件。
 
 ## 使用
 

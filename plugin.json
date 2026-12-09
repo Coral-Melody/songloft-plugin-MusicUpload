@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/songloft-org/plugin-toolchain/main/schemas/plugin.schema.json",
   "name": "音乐上传",
-  "version": "2026.12.8.12",
+  "version": "2026.12.9.0",
   "description": "从电脑选择音乐文件夹，多选歌曲上传到 Songloft 服务器音乐目录，并加入指定歌单（大于 10MB 的文件自动分片合并）",
-  "author": "songLoft",
-  "homepage": "",
+  "author": "Coral-Melody",
+  "homepage": "https://github.com/Coral-Melody/songloft-plugin-MusicUpload",
   "license": "Apache-2.0",
   "entryPath": "music-uploader",
   "main": "main.js",
