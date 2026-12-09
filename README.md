@@ -10,6 +10,7 @@
 - 上传完成后自动等待文件稳定并触发扫描，仅扫描上传目录
 - 上传成功后自动清空本机文件列表
 - 大于 6MB 的文件自动分片，并通过系统命令合并，突破插件 `fs` 单文件 10MB 写入限制
+<img width="1572" height="949" alt="image" src="https://github.com/user-attachments/assets/5fe20c01-303d-4057-a86e-f812b43be704" />
 
 ## 安装
 
