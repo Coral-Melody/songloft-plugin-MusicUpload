@@ -1,6 +1,6 @@
 {
   "name": "music-uploader",
-  "version": "2026.12.9.0",
+  "version": "2026.12.10.0",
   "description": "Songloft 音乐上传插件：电脑本地音乐文件夹 → 服务器音乐目录 → 指定歌单",
   "private": true,
   "scripts": {

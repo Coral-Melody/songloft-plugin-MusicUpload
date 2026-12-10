@@ -12,6 +12,7 @@
     items: [],
     selected: {},
     rootName: '',
+    nextId: 0,
     uploading: false,
     cancelled: false,
     chunkBytes: CHUNK_BYTES,
@@ -314,36 +315,54 @@
 
   // ===== 本机文件收集 =====
 
-  function setItems(list) {
-    var items = [];
+  function computeRoot(items) {
     var root = '';
-    var uid = 0;
+    for (var i = 0; i < items.length; i++) {
+      var rel = items[i].rel || '';
+      var seg = rel.indexOf('/') >= 0 ? rel.split('/')[0] : '';
+      if (!seg) return '';
+      if (!root) root = seg;
+      else if (root !== seg) return '';
+    }
+    return root;
+  }
 
+  /** 追加本机歌曲到列表：保留已选文件，重复文件自动忽略。 */
+  function setItems(list) {
+    var known = {};
+    state.items.forEach(function (item) { known[item.key] = true; });
+
+    var added = 0;
     for (var i = 0; i < list.length; i++) {
       var file = list[i].file;
       var rel = String(list[i].rel || file.name || '').replace(/^[\\/]+/, '');
       if (!rel || !isAudio(rel) || !file.size) continue;
-      if (!root && rel.indexOf('/') >= 0) root = rel.split('/')[0];
-      items.push({
-        id: 'f' + (++uid),
+
+      var key = rel + '|' + file.size + '|' + (file.lastModified || 0);
+      if (known[key]) continue;
+      known[key] = true;
+
+      var item = {
+        id: 'f' + (++state.nextId),
         file: file,
         rel: rel,
         dir: relDirOf(rel),
         name: basename(rel),
-        size: file.size
-      });
+        size: file.size,
+        key: key
+      };
+      state.items.push(item);
+      state.selected[item.id] = true;
+      added++;
     }
 
-    if (!items.length) {
-      toast('没有找到支持的音频文件');
+    if (!added) {
+      toast(state.items.length ? '所选歌曲已在列表中' : '没有找到支持的音频文件');
       return;
     }
 
-    items.sort(function (a, b) { return a.rel.localeCompare(b.rel, 'zh-Hans-CN'); });
-    state.items = items;
-    state.rootName = root;
-    state.selected = {};
-    items.forEach(function (item) { state.selected[item.id] = true; });
+    state.items.sort(function (a, b) { return a.rel.localeCompare(b.rel, 'zh-Hans-CN'); });
+    state.rootName = computeRoot(state.items);
 
     renderLocal();
   }
@@ -373,11 +392,7 @@
       var nameEl = document.createElement('span');
       nameEl.className = 'name';
       nameEl.textContent = item.name;
-      var pathEl = document.createElement('span');
-      pathEl.className = 'path';
-      pathEl.textContent = item.dir || '（根目录）';
       nameWrap.appendChild(nameEl);
-      nameWrap.appendChild(pathEl);
 
       var sizeEl = document.createElement('span');
       sizeEl.className = 'file-size';
